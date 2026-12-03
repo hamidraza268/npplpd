@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1424">
+  <meta name="description" content="Nakka Premier League cricket player draft application">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/npl.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>NPL — Player Draft</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand-header">
+      <div class="brand-mark">NPL</div>
+      <div class="brand-copy">
+        <p class="eyebrow">NAKKA PREMIER LEAGUE</p>
+        <h1>PLAYER DRAFT</h1>
+        <p class="subtitle">6 Teams <span>·</span> 15 Rounds <span>·</span> 90 Picks</p>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="button ghost small hidden" type="button">Install app</button>
+        <span class="saved-indicator" id="saveStatus">Saved locally</span>
+      </div>
+    </header>
+
+    <main id="draftScreen">
+      <section class="panel dashboard-panel" aria-labelledby="teamsHeading">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE FRANCHISES</p><h2 id="teamsHeading">Team squads</h2></div>
+          <span class="section-meta" id="squadSummary">0 / 90 selections</span>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="panel wheel-panel" aria-labelledby="wheelHeading">
+        <div class="stats-strip">
+          <div><span class="stat-label">CURRENT ROUND</span><strong id="roundCounter">01 <small>/ 15</small></strong></div>
+          <div><span class="stat-label">ROUND TEAMS PICKED</span><strong id="roundPicksCounter">0 <small>/ 6</small></strong></div>
+          <div><span class="stat-label">TOTAL PICKS</span><strong id="totalCounter">0 <small>/ 90</small></strong></div>
+        </div>
+        <div class="wheel-heading"><p class="eyebrow">THE OFFICIAL TEAM DRAW</p><h2 id="wheelHeading">Spin to select a team</h2></div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="760" height="760" aria-label="Six-team selection wheel"></canvas>
+          <div class="wheel-hub">NPL</div>
+        </div>
+        <div class="selection-status" id="selectionStatus" aria-live="polite">Ready for the first selection</div>
+        <div class="spin-row">
+          <button id="spinBtn" class="button primary spin-button" type="button">SPIN THE WHEEL · 10 SECONDS</button>
+          <button id="testDot" class="test-dot" type="button" aria-label="Activate test selection" title=""></button>
+        </div>
+        <p class="wheel-hint" id="wheelHint">Each team selects once per round.</p>
+      </section>
+
+      <section class="panel pick-panel" id="playerPanel" aria-labelledby="playerHeading">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">PLAYER DRAFT</p><h2 id="playerHeading">Confirm a player pick</h2></div>
+          <span class="available-pill" id="availableCount">114 available</span>
+        </div>
+        <div class="selected-team-banner" id="selectedTeamBanner">Spin the wheel to choose a team</div>
+        <div class="player-entry">
+          <div class="search-area">
+            <label for="playerSearch">Search player by name</label>
+            <input id="playerSearch" type="search" placeholder="Start typing a player name…" autocomplete="off" disabled>
+            <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="Matching available players"></div>
+            <div id="chosenPlayer" class="chosen-player hidden"></div>
+          </div>
+          <button id="confirmPickBtn" class="button primary confirm-button" type="button" disabled>CONFIRM PLAYER PICK</button>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="historyHeading">
+        <div class="section-heading">
+          <div><p class="eyebrow">SELECTION RECORD</p><h2 id="historyHeading">Draft history</h2></div>
+          <span class="section-meta" id="historyCount">0 picks</span>
+        </div>
+        <div class="history-list" id="historyList"><div class="empty-state">Your confirmed picks will appear here.</div></div>
+        <div class="control-row">
+          <button id="undoBtn" class="button secondary" type="button" disabled>↶ Undo last pick</button>
+          <button id="exportBtn" class="button secondary" type="button" disabled>↓ Export CSV</button>
+          <button id="resetBtn" class="button danger-outline" type="button">Reset draft</button>
+        </div>
+      </section>
+    </main>
+
+    <section id="squadScreen" class="squad-screen hidden" aria-labelledby="squadTitle">
+      <div class="squad-topbar"><button id="backBtn" class="button secondary back-button" type="button">← Back to draft</button><span class="eyebrow">NAKKA PREMIER LEAGUE</span></div>
+      <div class="squad-hero"><p class="eyebrow">OFFICIAL TEAM SQUAD</p><h2 id="squadTitle">Team name</h2><div class="squad-total"><strong id="squadCount">0</strong><span> / 15 PLAYERS SELECTED</span></div></div>
+      <div id="squadPlayerList" class="squad-player-list"></div>
+    </section>
+
+    <footer class="app-footer">NAKKA PREMIER LEAGUE <span>·</span> OFFICIAL DRAFT SYSTEM</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data/players.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

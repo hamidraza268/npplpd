@@ -1,0 +1,14 @@
+{
+  "name": "Nakka Premier League — Player Draft",
+  "short_name": "NPL Draft",
+  "description": "Official NPL six-team cricket player draft application",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#091322",
+  "theme_color": "#0b1424",
+  "icons": [
+    {"src":"icons/npl.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
